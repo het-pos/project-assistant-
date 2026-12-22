@@ -212,6 +212,7 @@
     }
     .field.invalid .budget-row { border-color: var(--error); background: var(--error-bg); }
     .budget-row select,
+    .budget-row .cur,
     .budget-row input {
       border: none;
       background: transparent;
@@ -228,10 +229,20 @@
       cursor: pointer;
       color: var(--text);
     }
+    .budget-row .cur {
+      display: flex;
+      align-items: center;
+      border-right: 1.5px solid var(--line-strong);
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      user-select: none;
+    }
     .budget-row input { flex: 1; min-width: 0; }
 
     /* ---------- File upload ---------- */
     .dropzone {
+      display: block;
       position: relative;
       border: 1.8px dashed var(--line-strong);
       border-radius: 14px;
@@ -463,14 +474,7 @@
             Your Budget <span class="req">*</span>
           </label>
           <div class="budget-row">
-            <select id="currency" aria-label="Currency">
-              <option value="₹">₹ INR</option>
-              <option value="$">$ USD</option>
-              <option value="€">€ EUR</option>
-              <option value="£">£ GBP</option>
-              <option value="A$">A$ AUD</option>
-              <option value="د.إ">AED</option>
-            </select>
+            <span class="cur" aria-hidden="true">₹ INR</span>
             <input id="amount" type="text" inputmode="decimal"
                    placeholder="Approximate amount, e.g. 50,000" autocomplete="off" />
           </div>
@@ -671,11 +675,10 @@
         }
 
         // Compose a clean, readable budget value for the email.
-        var symbol = document.getElementById('currency').value;
         var amountRaw = document.getElementById('amount').value.replace(/[,\s]/g, '');
         var pretty = amountRaw;
-        try { pretty = Number(amountRaw).toLocaleString('en-US'); } catch (err) {}
-        document.getElementById('budgetCombined').value = symbol + ' ' + pretty;
+        try { pretty = Number(amountRaw).toLocaleString('en-IN'); } catch (err) {}
+        document.getElementById('budgetCombined').value = '₹ ' + pretty + ' INR';
 
         // Redirect back to this page's success state after sending.
         document.getElementById('nextUrl').value = location.origin + location.pathname + '?submitted=1';
