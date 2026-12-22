@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Inquiry Form</title>
+  <meta name="description" content="Share your project details and we'll get back to you. Tell us your requirements, budget and contact info." />
+
+  <!-- ====================================================================
+       SETUP (read me):
+       1. Host this file at a public https:// address (see the chat for
+          free hosting options). Opening it as a local file will NOT send.
+       2. The FIRST time the form is submitted, FormSubmit sends a one-time
+          confirmation email to krutinp12@gmail.com — click the link in it
+          to activate. After that, every submission arrives automatically.
+       3. (Optional, to hide your email from this page's source) After
+          activating, FormSubmit gives you a random string. Replace the
+          email in the <form action="..."> below with that string.
+       ==================================================================== -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg1: #eef2ff;
+      --bg2: #faf5ff;
+      --card: #ffffff;
+      --text: #1e2033;
+      --muted: #6b7190;
+      --line: #e3e6f0;
+      --line-strong: #cfd4e6;
+      --field-bg: #fbfbfe;
+      --primary: #4f46e5;
+      --primary-2: #7c3aed;
+      --primary-soft: #eef0ff;
+      --ring: rgba(79, 70, 229, 0.18);
+      --error: #dc2626;
+      --error-bg: #fef2f2;
+      --success: #16a34a;
+      --success-bg: #ecfdf5;
+      --shadow: 0 20px 50px -20px rgba(49, 46, 129, 0.35), 0 8px 20px -12px rgba(49, 46, 129, 0.25);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg1: #0f1120;
+        --bg2: #161327;
+        --card: #1b1d2e;
+        --text: #eef0fa;
+        --muted: #9aa0c0;
+        --line: #2d3048;
+        --line-strong: #3a3e5c;
+        --field-bg: #15172600;
+        --field-bg: #141627;
+        --primary: #818cf8;
+        --primary-2: #a78bfa;
+        --primary-soft: #23263d;
+        --ring: rgba(129, 140, 248, 0.25);
+        --error: #f87171;
+        --error-bg: #2a1718;
+        --success: #4ade80;
+        --success-bg: #15241b;
+        --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 15% -10%, var(--bg2), transparent 60%),
+        radial-gradient(1000px 700px at 100% 0%, var(--bg1), transparent 55%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: clamp(14px, 3.5vw, 48px) clamp(12px, 3.5vw, 24px);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .wrap { width: 100%; max-width: 620px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* ---------- Header ---------- */
+    .head {
+      position: relative;
+      padding: clamp(26px, 5vw, 40px) clamp(22px, 5vw, 40px) clamp(22px, 4vw, 30px);
+      background:
+        radial-gradient(600px 240px at 90% -40%, rgba(124, 58, 237, 0.28), transparent 70%),
+        linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+    }
+    .badge {
+      width: 54px; height: 54px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: grid; place-items: center;
+      margin-bottom: 16px;
+      backdrop-filter: blur(4px);
+    }
+    .badge svg { width: 28px; height: 28px; }
+    .head h1 {
+      margin: 0;
+      font-size: clamp(22px, 5.2vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .head p {
+      margin: 8px 0 0;
+      font-size: clamp(13.5px, 3.4vw, 15px);
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 46ch;
+    }
+
+    /* ---------- Form ---------- */
+    form { padding: clamp(20px, 4.5vw, 34px); }
+
+    .field { margin-bottom: 20px; }
+
+    label.lbl {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    label.lbl .req { color: var(--primary); }
+    label.lbl .opt {
+      font-weight: 500;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 2px;
+    }
+    label.lbl svg { width: 16px; height: 16px; color: var(--muted); flex: none; }
+
+    .control {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px; /* 16px avoids iOS zoom-on-focus */
+      color: var(--text);
+      background: var(--field-bg);
+      border: 1.5px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 13px 14px;
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .control::placeholder { color: var(--muted); opacity: .8; }
+    .control:hover { border-color: var(--primary); }
+    .control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--ring);
+      background: var(--card);
+    }
+    textarea.control { min-height: 128px; resize: vertical; line-height: 1.55; }
+
+    .hint { font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+
+    /* error states */
+    .field.invalid .control { border-color: var(--error); background: var(--error-bg); }
+    .field.invalid .control:focus { box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.14); }
+    .err {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      color: var(--error);
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 7px;
+    }
+    .err svg { width: 15px; height: 15px; flex: none; }
+    .field.invalid .err { display: flex; }
+
+    /* ---------- Budget row ---------- */
+    .budget-row {
+      display: flex;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--field-bg);
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    .budget-row:hover { border-color: var(--primary); }
+    .budget-row:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--ring);
+      background: var(--card);
+    }
+    .field.invalid .budget-row { border-color: var(--error); background: var(--error-bg); }
+    .budget-row select,
+    .budget-row input {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--text);
+      padding: 13px 12px;
+      outline: none;
+    }
+    .budget-row select {
+      border-right: 1.5px solid var(--line-strong);
+      font-weight: 600;
+      padding-right: 10px;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .budget-row input { flex: 1; min-width: 0; }
+
+    /* ---------- File upload ---------- */
+    .dropzone {
+      position: relative;
+      border: 1.8px dashed var(--line-strong);
+      border-radius: 14px;
+      background: var(--field-bg);
+      padding: 22px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .dropzone:hover, .dropzone.drag {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .dropzone input[type=file] { display: none; }
+    .dz-icon {
+      width: 44px; height: 44px; margin: 0 auto 10px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid; place-items: center;
+    }
+    .dz-icon svg { width: 22px; height: 22px; }
+    .dz-title { font-weight: 600; font-size: 14.5px; }
+    .dz-title u { color: var(--primary); text-decoration: none; }
+    .dz-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+    .files { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+    .files li {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--primary-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+    }
+    .files .fi { width: 18px; height: 18px; color: var(--primary); flex: none; }
+    .files .fn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+    .files .fs { color: var(--muted); font-size: 12px; flex: none; }
+    .files .rm {
+      border: none; background: transparent; cursor: pointer; color: var(--muted);
+      padding: 2px; border-radius: 6px; display: grid; place-items: center; flex: none;
+    }
+    .files .rm:hover { color: var(--error); background: var(--error-bg); }
+    .files .rm svg { width: 16px; height: 16px; }
+
+    /* ---------- Pricing note ---------- */
+    .note {
+      display: flex; gap: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 15px 16px;
+      margin: 4px 0 22px;
+    }
+    .note svg { width: 20px; height: 20px; color: var(--primary); flex: none; margin-top: 1px; }
+    .note p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text); }
+    .note strong { font-weight: 700; }
+
+    /* ---------- Submit ---------- */
+    .submit {
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      padding: 15px 18px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 12px 24px -10px rgba(79, 70, 229, 0.65);
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .submit:hover { transform: translateY(-1px); filter: brightness(1.04); }
+    .submit:active { transform: translateY(0); }
+    .submit svg { width: 19px; height: 19px; }
+    .submit .spin { display: none; width: 19px; height: 19px; animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    body.sending .submit { pointer-events: none; opacity: .92; }
+    body.sending .submit .ico { display: none; }
+    body.sending .submit .spin { display: inline-block; }
+    body.sending .submit .txt::after { content: 'ing…'; }
+    body.sending .submit .txt { font-size: 0; }
+    body.sending .submit .txt::before { content: 'Sending'; font-size: 16px; }
+
+    .foot {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 16px;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .foot svg { width: 13px; height: 13px; }
+
+    /* ---------- Success screen ---------- */
+    .success { display: none; padding: clamp(34px, 7vw, 56px) clamp(22px, 5vw, 40px); text-align: center; }
+    body.done form { display: none; }
+    body.done .success { display: block; }
+    .check {
+      width: 78px; height: 78px; margin: 0 auto 22px;
+      border-radius: 50%;
+      background: var(--success-bg);
+      color: var(--success);
+      display: grid; place-items: center;
+      animation: pop .45s cubic-bezier(.2,.8,.3,1.2);
+    }
+    @keyframes pop { 0% { transform: scale(.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    .check svg { width: 42px; height: 42px; }
+    .success h2 { margin: 0 0 10px; font-size: clamp(20px, 5vw, 25px); font-weight: 800; letter-spacing: -0.02em; }
+    .success p { margin: 0 auto; max-width: 42ch; color: var(--muted); font-size: 15px; line-height: 1.6; }
+    .again {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 26px;
+      text-decoration: none;
+      font-weight: 600; font-size: 14.5px;
+      color: var(--primary);
+      border: 1.5px solid var(--line-strong);
+      padding: 11px 20px; border-radius: 11px;
+      transition: border-color .15s, background .15s;
+    }
+    .again:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .again svg { width: 16px; height: 16px; }
+
+    /* visually-hidden honeypot */
+    .hp { position: absolute !important; left: -9999px !important; opacity: 0; height: 0; width: 0; overflow: hidden; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+
+      <!-- Header -->
+      <div class="head">
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        </div>
+        <h1>Project Inquiry Form</h1>
+        <p>Tell us about your project. Share your requirements, budget and contact details, and we'll get back to you shortly.</p>
+      </div>
+
+      <!-- ============================ FORM ============================ -->
+      <form id="inquiryForm"
+            action="https://formsubmit.co/krutinp12@gmail.com"
+            method="POST"
+            enctype="multipart/form-data"
+            novalidate>
+
+        <!-- FormSubmit configuration (hidden) -->
+        <input type="hidden" name="_subject" value="New Project Inquiry 🚀" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_autoresponse" value="Thank you for your inquiry! We have received your project details and will contact you soon." />
+        <input type="hidden" name="_next" id="nextUrl" value="" />
+        <input type="hidden" name="Budget" id="budgetCombined" value="" />
+        <!-- Spam honeypot: bots fill this, FormSubmit drops them -->
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <!-- Project Title -->
+        <div class="field" id="f-title">
+          <label class="lbl" for="title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+            Project Title <span class="req">*</span>
+          </label>
+          <input class="control" id="title" name="Project Title" type="text"
+                 placeholder="e.g. E-commerce website for my clothing brand"
+                 autocomplete="off" maxlength="120" required />
+          <div class="err"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></div>
+        </div>
+
+        <!-- Project Requirements -->
+        <div class="field" id="f-req">
+          <label class="lbl" for="requirements">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/></svg>
+            Project Requirements <span class="req">*</span>
+          </label>
+          <textarea class="control" id="requirements" name="Project Requirements"
+                    placeholder="Describe your project in detail — what you want to build, the key features and functionality you need, and your expectations."
+                    required></textarea>
+          <div class="hint">The more detail you share (features, pages, timeline, examples), the more accurate our estimate.</div>
+          <div class="err"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></div>
+        </div>
+
+        <!-- File Upload -->
+        <div class="field" id="f-files">
+          <label class="lbl" for="files">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05 12.25 20.24a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            Reference Files <span class="opt">Optional</span>
+          </label>
+          <label class="dropzone" id="dropzone" for="files">
+            <div class="dz-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5-5 5 5"/><path d="M12 5v12"/></svg></div>
+            <div class="dz-title"><u>Tap to upload</u> or drag files here</div>
+            <div class="dz-sub">PDF, DOC, images, etc. — up to 10&nbsp;MB total</div>
+            <input type="file" id="files" name="attachment" multiple
+                   accept=".pdf,.doc,.docx,.txt,.rtf,.png,.jpg,.jpeg,.gif,.webp,.svg,.ppt,.pptx,.xls,.xlsx,.csv,.zip" />
+          </label>
+          <ul class="files" id="fileList"></ul>
+          <div class="err"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></div>
+        </div>
+
+        <!-- Email -->
+        <div class="field" id="f-email">
+          <label class="lbl" for="email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Email Address <span class="req">*</span>
+          </label>
+          <input class="control" id="email" name="email" type="email"
+                 placeholder="you@example.com" autocomplete="email" inputmode="email" required />
+          <div class="err"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></div>
+        </div>
+
+        <!-- Contact Number -->
+        <div class="field" id="f-phone">
+          <label class="lbl" for="phone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+            Contact Number <span class="req">*</span>
+          </label>
+          <input class="control" id="phone" name="Contact Number" type="tel"
+                 placeholder="e.g. +91 98765 43210 (mobile / WhatsApp)"
+                 autocomplete="tel" inputmode="tel" required />
+          <div class="err"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></div>
+        </div>
+
+        <!-- Budget -->
+        <div class="field" id="f-budget">
+          <label class="lbl" for="amount">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            Your Budget <span class="req">*</span>
+          </label>
+          <div class="budget-row">
+            <select id="currency" aria-label="Currency">
+              <option value="₹">₹ INR</option>
+              <option value="$">$ USD</option>
+              <option value="€">€ EUR</option>
+              <option value="£">£ GBP</option>
+              <option value="A$">A$ AUD</option>
+              <option value="د.إ">AED</option>
+            </select>
+            <input id="amount" type="text" inputmode="decimal"
+                   placeholder="Approximate amount, e.g. 50,000" autocomplete="off" />
+          </div>
+          <div class="hint">Just a rough figure to start the conversation — the final price is discussed together.</div>
+          <div class="err"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></div>
+        </div>
+
+        <!-- Pricing note -->
+        <div class="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <p>Project charges will be determined based on your project requirements, complexity, and scope. You can suggest your budget, and we will discuss the final pricing accordingly.</p>
+        </div>
+
+        <!-- Submit -->
+        <button class="submit" type="submit">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          <svg class="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></svg>
+          <span class="txt">Submit Project Inquiry</span>
+        </button>
+
+        <div class="foot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Your details are sent securely and never shared.
+        </div>
+      </form>
+
+      <!-- ========================== SUCCESS ========================== -->
+      <div class="success" role="status" aria-live="polite">
+        <div class="check">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <h2>Inquiry received!</h2>
+        <p>Thank you for your inquiry! We have received your project details and will contact you soon.</p>
+        <a class="again" href="?">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Submit another inquiry
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---- Show success screen after FormSubmit redirects back ----
+      var params = new URLSearchParams(location.search);
+      if (params.get('submitted') === '1') {
+        document.body.classList.add('done');
+        // clean the URL so a refresh doesn't stay stuck on success
+        if (history.replaceState) {
+          history.replaceState(null, '', location.pathname);
+        }
+      }
+
+      var form = document.getElementById('inquiryForm');
+      if (!form) return;
+
+      var MAX_TOTAL = 10 * 1024 * 1024; // 10 MB
+      var fileInput = document.getElementById('files');
+      var fileList = document.getElementById('fileList');
+      var dropzone = document.getElementById('dropzone');
+
+      // ---------- helpers ----------
+      function setError(id, msg) {
+        var field = document.getElementById(id);
+        field.classList.add('invalid');
+        field.querySelector('.err span').textContent = msg;
+      }
+      function clearError(id) {
+        document.getElementById(id).classList.remove('invalid');
+      }
+      function fmtSize(b) {
+        if (b < 1024) return b + ' B';
+        if (b < 1024 * 1024) return (b / 1024).toFixed(0) + ' KB';
+        return (b / 1024 / 1024).toFixed(1) + ' MB';
+      }
+
+      // ---------- validators ----------
+      function vTitle() {
+        var v = document.getElementById('title').value.trim();
+        if (!v) { setError('f-title', 'Please enter your project title.'); return false; }
+        if (v.length < 3) { setError('f-title', 'Please enter at least 3 characters.'); return false; }
+        clearError('f-title'); return true;
+      }
+      function vReq() {
+        var v = document.getElementById('requirements').value.trim();
+        if (!v) { setError('f-req', 'Please describe your project requirements.'); return false; }
+        if (v.length < 15) { setError('f-req', 'Please add a little more detail (at least 15 characters).'); return false; }
+        clearError('f-req'); return true;
+      }
+      function vEmail() {
+        var v = document.getElementById('email').value.trim();
+        var re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        if (!v) { setError('f-email', 'Please enter your email address.'); return false; }
+        if (!re.test(v)) { setError('f-email', 'Please enter a valid email address.'); return false; }
+        clearError('f-email'); return true;
+      }
+      function vPhone() {
+        var raw = document.getElementById('phone').value.trim();
+        var digits = raw.replace(/[^\d]/g, '');
+        if (!raw) { setError('f-phone', 'Please enter your contact number.'); return false; }
+        if (digits.length < 7 || digits.length > 15) { setError('f-phone', 'Please enter a valid phone number.'); return false; }
+        if (/[^\d\s()+\-.]/.test(raw)) { setError('f-phone', 'Use only numbers, spaces and + ( ) - characters.'); return false; }
+        clearError('f-phone'); return true;
+      }
+      function vBudget() {
+        var raw = document.getElementById('amount').value.trim();
+        var num = raw.replace(/[,\s]/g, '');
+        if (!raw) { setError('f-budget', 'Please suggest an approximate budget.'); return false; }
+        if (!/^\d+(\.\d+)?$/.test(num) || parseFloat(num) <= 0) { setError('f-budget', 'Please enter a valid amount (numbers only).'); return false; }
+        clearError('f-budget'); return true;
+      }
+      function vFiles() {
+        var total = 0;
+        for (var i = 0; i < fileInput.files.length; i++) total += fileInput.files[i].size;
+        if (total > MAX_TOTAL) {
+          setError('f-files', 'Files exceed 10 MB. Remove some, or paste a download link in the requirements.');
+          return false;
+        }
+        clearError('f-files'); return true;
+      }
+
+      // ---------- live validation ----------
+      [['title', vTitle, 'f-title'], ['requirements', vReq, 'f-req'],
+       ['email', vEmail, 'f-email'], ['phone', vPhone, 'f-phone'],
+       ['amount', vBudget, 'f-budget']].forEach(function (p) {
+        var el = document.getElementById(p[0]);
+        el.addEventListener('blur', p[1]);
+        el.addEventListener('input', function () {
+          if (document.getElementById(p[2]).classList.contains('invalid')) p[1]();
+        });
+      });
+
+      // ---------- file list rendering ----------
+      function renderFiles() {
+        fileList.innerHTML = '';
+        var files = fileInput.files;
+        for (var i = 0; i < files.length; i++) {
+          (function (idx, f) {
+            var li = document.createElement('li');
+            var ico = document.createElement('span');
+            ico.className = 'fi';
+            ico.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>';
+            var name = document.createElement('span');
+            name.className = 'fn'; name.textContent = f.name;
+            var size = document.createElement('span');
+            size.className = 'fs'; size.textContent = fmtSize(f.size);
+            var rm = document.createElement('button');
+            rm.type = 'button'; rm.className = 'rm'; rm.setAttribute('aria-label', 'Remove ' + f.name);
+            rm.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+            rm.addEventListener('click', function (e) { e.preventDefault(); removeFile(idx); });
+            li.appendChild(ico); li.appendChild(name); li.appendChild(size); li.appendChild(rm);
+            fileList.appendChild(li);
+          })(i, files[i]);
+        }
+      }
+      function removeFile(index) {
+        var dt = new DataTransfer();
+        for (var i = 0; i < fileInput.files.length; i++) {
+          if (i !== index) dt.items.add(fileInput.files[i]);
+        }
+        fileInput.files = dt.files;
+        renderFiles();
+        vFiles();
+      }
+      fileInput.addEventListener('change', function () { renderFiles(); vFiles(); });
+
+      // ---------- drag & drop ----------
+      ['dragenter', 'dragover'].forEach(function (ev) {
+        dropzone.addEventListener(ev, function (e) { e.preventDefault(); dropzone.classList.add('drag'); });
+      });
+      ['dragleave', 'drop'].forEach(function (ev) {
+        dropzone.addEventListener(ev, function (e) { e.preventDefault(); dropzone.classList.remove('drag'); });
+      });
+      dropzone.addEventListener('drop', function (e) {
+        if (!e.dataTransfer || !e.dataTransfer.files.length) return;
+        var dt = new DataTransfer();
+        for (var i = 0; i < fileInput.files.length; i++) dt.items.add(fileInput.files[i]);
+        for (var j = 0; j < e.dataTransfer.files.length; j++) dt.items.add(e.dataTransfer.files[j]);
+        fileInput.files = dt.files;
+        renderFiles(); vFiles();
+      });
+
+      // ---------- submit ----------
+      form.addEventListener('submit', function (e) {
+        var ok = [vTitle(), vReq(), vEmail(), vPhone(), vBudget(), vFiles()].every(Boolean);
+        if (!ok) {
+          e.preventDefault();
+          var firstBad = form.querySelector('.field.invalid');
+          if (firstBad) {
+            firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            var inp = firstBad.querySelector('input, textarea, select');
+            if (inp) inp.focus({ preventScroll: true });
+          }
+          return;
+        }
+
+        // Compose a clean, readable budget value for the email.
+        var symbol = document.getElementById('currency').value;
+        var amountRaw = document.getElementById('amount').value.replace(/[,\s]/g, '');
+        var pretty = amountRaw;
+        try { pretty = Number(amountRaw).toLocaleString('en-US'); } catch (err) {}
+        document.getElementById('budgetCombined').value = symbol + ' ' + pretty;
+
+        // Redirect back to this page's success state after sending.
+        document.getElementById('nextUrl').value = location.origin + location.pathname + '?submitted=1';
+
+        // Visual sending state; the browser proceeds with the native POST.
+        document.body.classList.add('sending');
+      });
+    })();
+  </script>
+</body>
+</html>
